@@ -1,0 +1,409 @@
+wait for ---
+
+eventloop--manager it checks the callback queue and push to call stack for execution and it create the gce (when means when we give the timeout and it happen async so until it wait other execution is completed and gec is removed)
+
+
+for wait we have first callback it cause callbackhell to overcome this we have promises
+callbackhell --pyramid
+[Code becomes difficult to read.
+Debugging becomes difficult.
+Maintaining the code becomes complicated.
+Error handling becomes difficult.]
+Promises reduce deeply nested callbacks and improve error handling.
+However, chaining many .then() methods can still make code difficult to read.
+
+Async/await is built on top of Promises
+
+Promise chaining means connecting multiple .then() methods one after another to execute asynchronous operations in a particular order.
+
+Instead of writing nested callbacks, we chain promises
+
+promise ---- methods
+promise.all()
+promise.any()
+
+
+
+Why do we use await?
+
+Because browser operations such as navigation, clicking and filling may take time.
+
+We use await so that the next statement waits for the asynchronous operation to complete before proceeding.
+
+
+
+setinputfiles()// to upload file for single
+for multiple files to upload ---setinputfiles(['','',''])
+Frame
+A frame is an HTML document embedded inside another HTML document.
+
+ Frames  web page inside another web page(html)
+Why do we use frames?
+We use frames to interact with elements that are present inside an iframe.
+
+Normally, page.locator() searches the main page. To access elements inside an iframe, we use frame-related methods.
+3. How to handle frames in Playwright?
+There are three important approaches.
+
+Method 1: frameLocator()
+
+Recommended for interacting with elements inside an iframe.
+
+frame or iframe
+call method frames
+
+to switch to frame using page.frame(url)  or page.framelocator.locator() or page.framelocator().locator(txt address)   to swicthing to f1 to txt
+  page.locator('frame address').contentframe()
+  let frame1 =page.locator('frame address').contentframe() and frame1.locator()
+  for nested frame f3.frame()and use any of the method
+  switch to parent
+  switch to child
+wht is frame nd how u handle the frame
+
+What is the difference between Frame and iFrame?
+Frame	iFrame
+Represents a browsing context.	HTML element used to embed another document.
+Can be accessed using Playwright Frame API.	Can be identified using the HTML iframe element.
+Refers to the actual frame context.	Refers to the embedded frame element.
+
+Interview answer: An iframe is an HTML element that embeds another webpage, whereas a frame represents the browsing context of that embedded webpage.
+4. How do you handle Frames in Playwright?
+We can handle frames using these methods:
+1. frameLocator()
+2. contentFrame()
+3. page.frame()
+4. page.frames()
+Example:
+const frame = page.frameLocator('#frame1');
+
+await frame.locator('#username').fill('Ashitha');
+
+
+5. How do you move from Parent Frame to Child Frame?
+We can use nested frameLocator() to access the child frame inside the parent frame.
+const parent = page.frameLocator('#parentFrame');
+
+await parent
+    .frameLocator('#childFrame')
+    .locator('#username')
+    .fill('Ashitha');
+
+
+Explanation:
+- First, identify the parent frame.
+- Then identify the child frame inside it.
+- Finally, perform the required action.
+6. How do you move from Child Frame to Parent Frame?
+We use the parentFrame() method.
+const child = page.frame({ name: 'childFrame' });
+
+const parent = child?.parentFrame();
+
+await parent?.locator('#username').fill('Admin');
+
+
+Explanation:
+
+parentFrame() returns the parent frame of the current frame.
+7. How do you transfer control from one iframe to another?
+We can locate both iframes separately using frameLocator().
+
+Example:
+// First iframe
+const f1 = page.frameLocator('iframe').nth(0);
+
+const email = await f1
+    .getByText('Admin@gmail.com')
+    .textContent();
+
+// Second iframe
+const f2 = page.frameLocator('iframe').nth(1);
+
+await f2.locator('#email').fill(email!.trim());
+
+
+Explanation:
+1. Enter the first iframe.
+2. Read the required information.
+3. Locate the second iframe.
+4. Enter the retrieved information into the second iframe.
+We don't need to manually switch back to the main page.
+8. What is the difference between frameLocator() and frame()?
+This is a very important interview question.
+frameLocator()	frame()
+Returns a FrameLocator.	Returns a Frame object or null.
+Used to locate elements inside a frame.	Used to access a particular frame.
+Supports chaining locators.	Supports Frame API methods.
+Automatically resolves the frame when used.	Identifies the frame using name or URL.
+
+Example:
+// frameLocator()
+const f1 = page.frameLocator('#frame1');
+await f1.locator('#username').fill('Admin');
+
+
+// frame()
+const f2 = page.frame({ name: 'loginFrame' });
+await f2?.locator('#username').fill('Admin');
+
+
+9. What is contentFrame()?
+contentFrame() is used to get the FrameLocator associated with an iframe locator.
+
+Example:
+const frame = page.locator('iframe').contentFrame();
+
+await frame.locator('#username').fill('Admin');
+
+
+Remember:
+
+contentFrame() converts an iframe locator into a FrameLocator, allowing us to interact with elements inside that iframe.
+10. What is the use of page.frames()?
+page.frames() is used to get all the frames available on a webpage.
+
+It returns an array of Frame objects.
+
+Example:
+const allFrames = page.frames();
+
+console.log(allFrames.length);
+
+for (const frame of allFrames) {
+    console.log(frame.url());
+}
+
+
+Explanation:
+- page.frames() gets all frames.
+- length gives the total number of frames.
+- frame.url() displays the URL of each frame.
+
+Promise
+A Promise is an object that represents the eventual completion or failure of an asynchronous operation.
+
+In simple words:
+
+A Promise means I will give you the result in the future, either success or failure.
+1. Why do we use Promises?
+JavaScript executes synchronous code line by line. But some operations take time, such as:
+- Fetching data from a server.
+- Reading files.
+- Calling APIs.
+- Waiting for a database response.
+Promises help us handle these asynchronous operations without blocking the entire program.
+2. Three states of Promise
+Pending
+
+Initial state – operation is still running
+
+Fulfilled
+Resolved
+
+Operation successful
+
+
+Rejected
+Failed
+
+Operation unsuccessful
+
+
+
+
+State	        Meaning
+Pending 	Still waiting
+Fulfilled	Successfully completed
+Rejected	Operation failed
+
+3. How to create a Promise?
+let promise = new Promise((resolve, reject) => {
+
+    let success = true;
+
+    if (success) {
+        resolve("Task completed");
+    }
+    else {
+        reject("Task failed");
+    }
+
+});
+
+
+Explanation:
+- new Promise() creates a Promise.
+- resolve() indicates success.
+- reject() indicates failure.
+4. How to handle a Promise?
+We use .then(), .catch() and .finally().
+promise
+.then((result) => {
+    console.log(result);
+})
+.catch((error) => {
+    console.log(error);
+})
+.finally(() => {
+    console.log("Execution completed");
+});
+
+
+Method	        Purpose
+then()	        Handles successful result
+catch()   	Handles error
+finally()	Executes whether success or failure
+
+5. What is Promise Chaining?
+Promise chaining means connecting multiple .then() methods to execute asynchronous operations one after another.
+Promise.resolve(10)
+.then((num) => {
+    console.log(num);
+    return num + 10;
+})
+.then((num) => {
+    console.log(num);
+    return num + 10;
+})
+.then((num) => {
+    console.log(num);
+});
+
+
+Output:
+10
+20
+30
+
+
+6. What is Promise.all()?
+Promise.all() executes multiple Promises concurrently and waits until all of them are fulfilled.
+const p1 = Promise.resolve("Task 1");
+const p2 = Promise.resolve("Task 2");
+const p3 = Promise.resolve("Task 3");
+
+Promise.all([p1, p2, p3])
+.then((result) => {
+    console.log(result);
+});
+
+
+Output:
+["Task 1", "Task 2", "Task 3"]
+
+
+If even one Promise rejects, Promise.all() rejects.
+7. What is Promise.any()?
+Promise.any() returns the result of the first Promise that fulfills successfully.
+const p1 = Promise.reject("Failed 1");
+const p2 = Promise.resolve("Success 2");
+const p3 = Promise.resolve("Success 3");
+
+Promise.any([p1, p2, p3])
+.then((result) => {
+    console.log(result);
+});
+
+
+Output:
+Success 2
+
+
+It ignores rejected Promises as long as at least one Promise fulfills.
+8. Difference between Promise.all() and Promise.any()
+Promise.all()	Promise.any()
+Waits for all Promises to fulfill	Returns first fulfilled result
+Rejects if any Promise rejects	Rejects only if all Promises reject
+Returns an array of results	Returns one result
+Used when all results are required	Used when any one successful result is enough
+
+9. What is async and await?
+async and await are used to write asynchronous code in a simpler and more readable way.
+async function demo() {
+
+    let result = await Promise.resolve("Hello");
+
+    console.log(result);
+
+}
+
+demo();
+
+
+- async makes a function return a Promise.
+- await waits for a Promise to settle and gives its fulfilled value or throws its rejection reason.
+10. Evolution of asynchronous JavaScript
+Callbacks
+
+Older approach
+
+
+Promises
+
+Improved asynchronous handling
+
+
+Async / Await
+
+Cleaner, easier-to-read syntax built on Promises
+
+
+11. Important Playwright connection
+You use Promises regularly in Playwright.
+
+For example:
+await page.goto('https://google.com');
+
+await page.locator('#search').fill('Playwright');
+
+
+Why await?
+
+Because Playwright actions such as goto() and fill() return Promises. await waits for those operations to complete before continuing.
+
+by promise chaining we can do sync
+
+js is async or sync y it is
+wt is callback()
+
+popup
+In Playwright, a Popup is a new tab or browser window that opens from the current webpage due to a user action, 
+such as clicking a button or link.
+
+What is a popup?
+
+A popup is a new browser page or window opened from the current page.
+
+Q2. Why do we use waitForEvent('popup')?
+
+To wait for and capture a newly opened page.
+
+Q3. What does it return?
+
+A Promise that resolves to a new Page object.
+
+Q4. Why should we write waitForEvent before clicking?
+
+To register the event listener before the click triggers the popup, avoiding a missed event.
+
+notification and dialog notification
+
+
+
+dialog 
+When a JavaScript alert, confirm or prompt dialog opens, it is a modal dialog.
+A modal dialog blocks interaction with the webpage until it is handled.
+
+Alert	dialog.accept()	Click OK
+Confirm	dialog.accept()	Click OK
+Confirm	dialog.dismiss() Click Cancel
+Prompt	dialog.accept('Ashitha') Enter text and click OK
+Any dialog	dialog.message() Read dialog message
+
+
+
+
+page.on()	                        page.once()
+Listens continuously	                Listens only once
+Executes for every matching event	Executes for the first matching event
+Listener remains registered	        Listener is automatically removed after execution

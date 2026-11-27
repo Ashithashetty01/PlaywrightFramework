@@ -1,0 +1,58 @@
+admin
+------
+ashithashetty123@gmail.com
+Ashitha@004
+merchant
+-------
+junghoseok002@gmail.com
+Junghoseok@002
+
+merchant
+-------
+jake2000@gmail.com
+Jake@000
+
+Shopper
+----------
+nayanayamu209@gmail.com
+Nayana@005
+
+
+
+admin
+--------
+yamuna209@gmail.com
+Yamu@123
+
+
+merchant,user info
+--------
+yamumerchant@gmail.com
+Yamu@248
+
+
+DEFECTS:
+there is no placeholder to the search button
+when user mouse hover on the tables names the names are not visible clearly its not user friendly
+when merchant click on the profile the profile and logout button is overlapped its not user friendly
+in view product for delete icon there is no tooltip
+when user click on the kebeb in view product the filter is not display as user friendly
+when user search for the product which is not present in the product list the page is blocked its not showing proper message
+the profile and setting icon is overlapped
+when user click on edit profile when we change the gender and submit but the gender is not updated
+when user click on edit profile the fields are not proper displayed that which fields can be change nd which not -- usability
+the first nd Last name is not displayed in the profile details
+in merchant profile when we click on the edit profile the country,state and city name is not present
+in admin page the product added showing 5 , when we removed the 1 product it should show 4 products
+in add product the category is not displayed as user friendly
+in add product the sub category is not displayed as user friendly
+in add product the Brand txtfield is not accepting the Uppercase
+in admin creation account the password textfield eya masking is not properly displayed like when user click on that the confirm password is also changing the eye masking
+when user click on the confirm password eye password its not changing
+in shopper acc creation the terms and condition is not in English its not understable
+the enter is not working in where user search and click enter in search product
+error msg is not properly displayed search product(404 error displayed when user search the product)
+add to cart is working properly
+for 1st time the add to cart is not working
+cancel and yes its showing like this --- its not user friendly it should displayed as yes then cancel 
+first time when user click on add 

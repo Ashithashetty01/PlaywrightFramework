@@ -1,0 +1,17 @@
+[
+    {
+        "name": "Ashitha",
+        "age": 22,
+        "address": "CKM"
+    },
+    {
+        "name": "Akshitha",
+        "age": 23,
+        "address": "Bangalore"
+    }, 
+    {
+        "name": "Priya",
+        "age": 24,
+        "address": "Mysore"
+    }
+]

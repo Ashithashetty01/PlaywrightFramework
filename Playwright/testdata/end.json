@@ -1,0 +1,10 @@
+{
+    "url":"https://www.saucedemo.com/",
+    "username": "standard_user",
+    "password": "secret_sauce",
+    "firstname":"Ashitha",
+    "lastname":"Shetty",
+    "zipcode":"577111",
+    "no.ofproducts":[3,2,1]
+
+}

@@ -1,0 +1,30 @@
+
+{
+    "student1":[ {
+        "url":"https://demoqa.com/automation-practice-form",
+        "firstname": "Ashitha",
+        "lastname": "Shetty",
+        "email": "ashitha@gmail.com",
+        "gender": "Female",
+        "mobile": "8775567869",
+        "subject": "Hindi",
+        "hobbies": "Music",
+        "address": "Chikmagalur",
+        "state": "Uttar Pradesh",
+        "city": "Lucknow"
+    }],
+
+    "student2": [{
+        "url":"https://demoqa.com/automation-practice-form",
+        "firstname": "Chiranth",
+        "lastname": "Shetty",
+        "email": "chiranth@gmail.com",
+        "gender": "Male",
+        "mobile": "9876543210",
+        "subject": "Maths",
+        "hobbies": "Reading",
+        "address": "Bangalore",
+        "state": "NCR",
+        "city": "Delhi"
+    }]
+}

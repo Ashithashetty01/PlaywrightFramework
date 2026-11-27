@@ -1,0 +1,30 @@
+
+{
+    "valid":[
+        {
+    "url":"https://demoapps.qspiders.com/ui/login",
+    "usn":"student1@gmail.com",
+    "pwd":"Password123"
+},
+{
+    "url":"https://demoapps.qspiders.com/ui/login",
+    "usn":"student@gmail.com",
+    "pwd":"Password23"
+
+}
+],
+
+"invalid":[
+    {
+    "url":"https://demoapps.qspiders.com/ui/login",
+    "usn":"studentsss1@gmail.com",
+    "pwd":"Password123"
+},
+{
+    "url":"https://demoapps.qspiders.com/ui/login",
+    "usn":"studentssssav@gmail.com",
+    "pwd":"Password@123"
+
+}
+]
+}
